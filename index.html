@@ -245,4 +245,214 @@
         setTimeout(() => waitForBankAndStart(mode, attempt + 1), 500);
     }
 
-   
+    function showBankError(message) {
+        document.getElementById('question').textContent = '⚠️ ' + message;
+        document.getElementById('options').innerHTML = '';
+        document.getElementById('feedback').textContent = '';
+        const hintBtn = document.getElementById('hint-btn');
+        hintBtn.disabled = true;
+        hintBtn.style.opacity = '0.5';
+        hintBtn.style.cursor = 'not-allowed';
+    }
+
+    function startGame(mode) {
+        const hintBtn = document.getElementById('hint-btn');
+        hintBtn.disabled = false;
+        hintBtn.style.opacity = '';
+        hintBtn.style.cursor = '';
+
+        document.getElementById('hint-message').style.display = 'none';
+        document.getElementById('next-btn').classList.remove('is-visible');
+        if (gameState.advanceTimer) {
+            clearTimeout(gameState.advanceTimer);
+            gameState.advanceTimer = null;
+        }
+
+        gameState.gameMode = mode;
+        gameState.score = 0;
+        gameState.streak = 0;
+        gameState.level = 1;
+        gameState.questionsDone = 0;
+        gameState.lives = 3;
+        gameState.characterXP = 0;
+
+        const modeLabel = mode.charAt(0).toUpperCase() + mode.slice(1) + ' Mode';
+        document.getElementById('modeStatus').textContent =
+            mode === 'suddendeath' ? `${modeLabel} • ❤️ ${gameState.lives}` : modeLabel;
+
+        document.getElementById('menu-screen').style.display = 'none';
+        document.getElementById('game-screen').style.display = 'block';
+        window.scrollTo(0, 0);
+
+        updateDisplay();
+        nextQuestion();
+    }
+
+    function exitGame() {
+        document.getElementById('hint-message').style.display = 'none';
+        document.getElementById('next-btn').classList.remove('is-visible');
+        if (gameState.advanceTimer) {
+            clearTimeout(gameState.advanceTimer);
+            gameState.advanceTimer = null;
+        }
+        document.getElementById('game-screen').style.display = 'none';
+        document.getElementById('menu-screen').style.display = 'block';
+    }
+
+    function nextQuestion() {
+        gameState.canAnswer = true;
+
+        if (typeof questionBank === 'undefined' || questionBank === null) {
+            showBankError('Questions file failed to load. Check your connection and refresh.');
+            console.error('[SkibidiMath] questionBank is undefined. Did /questions.js load?');
+            return;
+        }
+
+        const banks = {
+            4: questionBank.grade4,
+            5: questionBank.grade5,
+            6: questionBank.grade6,
+            7: questionBank.grade7
+        };
+        let activeBank = banks[gameState.currentGrade];
+
+        if (!Array.isArray(activeBank) || activeBank.length === 0) {
+            console.warn(`[SkibidiMath] No questions for grade ${gameState.currentGrade}. Falling back to grade 4.`);
+            activeBank = questionBank.grade4;
+        }
+        if (!Array.isArray(activeBank) || activeBank.length === 0) {
+            showBankError('No questions available for this grade yet.');
+            console.error('[SkibidiMath] questionBank.grade4 is empty or not an array.');
+            return;
+        }
+
+        const randomIndex = Math.floor(Math.random() * activeBank.length);
+        const q = activeBank[randomIndex];
+
+        gameState.currentQuestion = q;
+        document.getElementById('question').textContent = q.question;
+        document.getElementById('feedback').textContent = '';
+        document.getElementById('hint-message').style.display = 'none';
+        document.getElementById('next-btn').classList.remove('is-visible');
+
+        const optionsContainer = document.getElementById('options');
+        optionsContainer.innerHTML = '';
+
+        const shuffledOptions = [...q.options].sort(() => Math.random() - 0.5);
+        shuffledOptions.forEach((opt) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.textContent = opt;
+            btn.dataset.value = String(opt).trim();
+            btn.onclick = () => checkAnswer(opt);
+            optionsContainer.appendChild(btn);
+        });
+
+        document.getElementById('hint-btn').onclick = showHint;
+    }
+
+    function showHint() {
+        const hintEl = document.getElementById('hint-message');
+        const text = gameState.currentQuestion && gameState.currentQuestion.hint;
+        hintEl.textContent = '💡 ' + (text || 'Think carefully about what the question is asking!');
+        hintEl.style.display = 'block';
+        setTimeout(() => { hintEl.style.display = 'none'; }, 4000);
+    }
+
+    function manualNext() {
+        if (gameState.advanceTimer) {
+            clearTimeout(gameState.advanceTimer);
+            gameState.advanceTimer = null;
+        }
+        nextQuestion();
+    }
+
+    function checkAnswer(selected) {
+        if (!gameState.canAnswer) return;
+        gameState.canAnswer = false;
+
+        const isCorrect =
+            String(selected).trim() === String(gameState.currentQuestion.answer).trim();
+
+        document.querySelectorAll('.option-btn').forEach(btn => {
+            btn.style.pointerEvents = 'none';
+            if (btn.dataset.value === String(gameState.currentQuestion.answer).trim()) {
+                btn.classList.add('correct');
+            } else if (btn.dataset.value === String(selected).trim()) {
+                btn.classList.add('wrong');
+            }
+        });
+
+        if (isCorrect) {
+            gameState.score += 10 * gameState.level;
+            gameState.streak++;
+            gameState.questionsDone++;
+            gameState.characterXP += 10;
+            document.getElementById('feedback').textContent = '✅ Correct!';
+            document.getElementById('feedback').style.color = '#4a7c2a';
+            playCorrect();
+
+            if (gameState.streak % 2 === 0) {
+                confetti({ particleCount: 40, spread: 60, origin: { y: 0.7 } });
+            }
+
+            if (gameState.streak % 5 === 0) gameState.level++;
+
+            if (gameState.score > gameState.bestScore) {
+                gameState.bestScore = gameState.score;
+                localStorage.setItem(STORAGE_KEY, String(gameState.bestScore));
+            }
+        } else {
+            gameState.streak = 0;
+            document.getElementById('feedback').textContent = '❌ Try again!';
+            document.getElementById('feedback').style.color = '#ff6b6b';
+            playWrong();
+
+            if (gameState.gameMode === 'suddendeath') {
+                gameState.lives--;
+                document.getElementById('modeStatus').textContent =
+                    `Sudden Death Mode • ❤️ ${Math.max(0, gameState.lives)}`;
+                if (gameState.lives <= 0) {
+                    updateDisplay();
+                    document.getElementById('feedback').textContent = '💀 Game Over!';
+                    document.getElementById('next-btn').classList.remove('is-visible');
+                    setTimeout(() => { exitGame(); }, 2000);
+                    return;
+                }
+            }
+        }
+
+        updateDisplay();
+
+        document.getElementById('next-btn').classList.add('is-visible');
+        gameState.advanceTimer = setTimeout(() => {
+            gameState.advanceTimer = null;
+            if (gameState.canAnswer === false) {
+                nextQuestion();
+            }
+        }, 2500);
+    }
+
+    function updateDisplay() {
+        document.getElementById('score').textContent = gameState.score;
+        document.getElementById('level').textContent = gameState.level;
+        document.getElementById('streak').textContent = gameState.streak;
+        document.getElementById('questionsDone').textContent = gameState.questionsDone;
+        document.getElementById('bestScore').textContent = gameState.bestScore;
+
+        const pct = Math.min(100, (gameState.characterXP / 1000) * 100);
+        document.getElementById('xpProgress').style.width = pct + '%';
+    }
+
+    function changeGrade(grade) {
+        gameState.currentGrade = grade;
+        document.querySelectorAll('.grade-btn').forEach(btn => {
+            btn.classList.remove('active');
+            if (parseInt(btn.getAttribute('data-grade')) === grade) btn.classList.add('active');
+        });
+    }
+
+    document.getElementById('bestScore').textContent = gameState.bestScore;
+    </script>
+</body>
+</html>
