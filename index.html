@@ -2,17 +2,17 @@
 <html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SkibidiMath - Play, Learn, Excel</title>
     <meta name="theme-color" content="#101a3b">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧮</text></svg>">
-    
+
     <!-- Fonts & Scripts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
-    
+
     <link rel="stylesheet" href="/style.css?v=22">
 </head>
 <body>
@@ -35,14 +35,15 @@
             <p>Play • Learn • Excel</p>
         </div>
         <div class="header-controls">
-            <button class="control-pill">🇦🇪 UAE ▾</button>
-            <button class="control-pill">🌐 EN ▾</button>
+            <!-- FIX #14: these are static labels until dropdowns are implemented -->
+            <span class="control-pill" title="Region: UAE">🇦🇪 UAE</span>
+            <span class="control-pill" title="Language: English">🌐 EN</span>
         </div>
     </header>
 
     <!-- ===== MAIN APP CONTAINER ===== -->
     <main class="app-container" id="menu-screen">
-        
+
         <!-- Hero Section -->
         <section class="hero-section">
             <div class="hero-text">
@@ -50,13 +51,14 @@
                 <p>Fun. Interactive. Curriculum-Aligned.</p>
                 <button class="btn-play" onclick="scrollToModes()">▶ Start Playing ›</button>
             </div>
-            
-            <img src="/school-boy.png" alt="Student" class="hero-full-img" onerror="this.style.display='none'; document.getElementById('fallback-emoji').style.display='block';">
+
+            <img src="/school-boy.png" alt="Student" class="hero-full-img"
+                 onerror="console.warn('[SkibidiMath] school-boy.png failed to load'); this.style.display='none'; document.getElementById('fallback-emoji').style.display='block';">
             <div id="fallback-emoji" style="display:none; position: absolute; right: 20px; bottom: 0; font-size: 8rem; z-index: 0;">👦🏽</div>
         </section>
 
         <!-- Ko-fi / Support Bar -->
-        <a href="https://ko-fi.com/skibidimath" target="_blank" class="support-bar">
+        <a href="https://ko-fi.com/skibidimath" target="_blank" rel="noopener" class="support-bar">
             <div class="support-left">
                 <span class="coffee-icon">☕</span>
                 <div>
@@ -91,44 +93,51 @@
                 <span class="stat-label">Questions</span>
                 <span class="stat-value" id="questionsDone">0</span>
             </div>
+            <!-- FIX #19: show persisted best score -->
+            <div class="stat-card stat-score">
+                <span class="stat-icon">🥇</span>
+                <span class="stat-label">Best</span>
+                <span class="stat-value" id="bestScore">0</span>
+            </div>
         </section>
 
-        <!-- Selectors -->
+        <!-- Selectors (FIX #14: static labels until implemented) -->
         <section class="selector-row">
-            <button class="selector-btn">
+            <span class="selector-btn">
                 <span class="icon-box">💬</span> English / العربية <span class="arrow">›</span>
-            </button>
-            <button class="selector-btn">
+            </span>
+            <span class="selector-btn">
                 <span class="flag-icon">🇦🇪</span> Curriculum <span class="arrow">›</span>
-            </button>
+            </span>
         </section>
 
         <!-- Game Modes Title -->
         <h3 class="section-title">🎮 Choose a Game Mode</h3>
 
         <!-- Game Modes Grid -->
+        <!-- FIX #2/#3: Challenge & Tournament now disabled until implemented -->
         <section class="modes-grid" id="game-modes">
-            <button class="mode-card card-classic" onclick="startGame('classic')">
+            <button class="mode-card card-classic" onclick="waitForBankAndStart('classic')">
                 <div class="mode-img">🏆</div>
                 <div class="mode-footer">Classic <span class="arrow-circle">›</span></div>
             </button>
-            <button class="mode-card card-sudden" onclick="startGame('suddendeath')">
+            <button class="mode-card card-sudden" onclick="waitForBankAndStart('suddendeath')">
                 <div class="mode-img">🚀</div>
                 <div class="mode-footer">Sudden <span class="arrow-circle">›</span></div>
             </button>
-            <button class="mode-card card-space" onclick="startGame('spacerace')">
+            <button class="mode-card card-space" onclick="waitForBankAndStart('spacerace')">
                 <div class="mode-img">👨‍🚀</div>
                 <div class="mode-footer">Space <span class="arrow-circle">›</span></div>
             </button>
-            <button class="mode-card card-adventure" onclick="startGame('adventure')">
+            <button class="mode-card card-adventure" onclick="waitForBankAndStart('adventure')">
                 <div class="mode-img">⛰️</div>
                 <div class="mode-footer">Adventure <span class="arrow-circle">›</span></div>
             </button>
-            <button class="mode-card card-challenge" onclick="startGame('classic')">
+            <button class="mode-card card-challenge" disabled title="Coming soon">
                 <div class="mode-img">🎯</div>
                 <div class="mode-footer">Challenge <span class="arrow-circle">›</span></div>
             </button>
-            <button class="mode-card card-tournament" onclick="startGame('classic')">
+            <button class="mode-card card-tournament" disabled title="Coming soon">
                 <div class="mode-img">👑</div>
                 <div class="mode-footer">Tournament <span class="arrow-circle">›</span></div>
             </button>
@@ -156,9 +165,12 @@
         </div>
         <div class="question-card" id="question">Loading...</div>
         <div class="options-grid" id="options"></div>
-        <div class="feedback" id="feedback"></div>
+        <!-- FIX #13: aria-live so screen readers announce feedback -->
+        <div class="feedback" id="feedback" aria-live="polite"></div>
         <button id="hint-btn" class="hint-btn">💡 Get Hint</button>
-        <div id="hint-message" class="hint-box"></div>
+        <div id="hint-message" class="hint-box" aria-live="polite"></div>
+        <!-- FIX #8: manual next button appears after answering -->
+        <button id="next-btn" class="btn-play" style="display:none; margin-top:16px;" onclick="manualNext()">Next ›</button>
     </main>
 
     <!-- ===== BOTTOM NAVIGATION ===== -->
@@ -171,9 +183,10 @@
             <span class="nav-icon">📊</span>
             <span class="nav-label">Stats</span>
         </a>
+        <!-- FIX #18: label matches destination -->
         <a href="/blog?ver=2" class="nav-item">
-            <span class="nav-icon">🏆</span>
-            <span class="nav-label">Leaderboard</span>
+            <span class="nav-icon">📝</span>
+            <span class="nav-label">Blog</span>
         </a>
         <a href="/contact.html" class="nav-item">
             <span class="nav-icon">⚙️</span>
@@ -182,20 +195,41 @@
     </nav>
 
     <!-- CONNECT TO THE QUESTIONS FILE -->
-    <script src="/questions.js"></script>
+    <!-- FIX #16: cache-busting version -->
+    <script src="/questions.js?v=1"></script>
 
     <!-- APP LOGIC -->
     <script>
+    // =====================================================================
+    // FIX #19: load persisted best score
+    // =====================================================================
+    const STORAGE_KEY = 'skibidi_best_score';
+
     let gameState = {
-        score: 0, level: 1, streak: 0, questionsDone: 0, currentGrade: 4,
-        currentQuestion: null, canAnswer: true, gameMode: 'classic', lives: 3,
-        character: 'normal', characterXP: 0
+        score: 0,
+        level: 1,
+        streak: 0,
+        questionsDone: 0,
+        currentGrade: 4,
+        currentQuestion: null,
+        canAnswer: true,
+        gameMode: 'classic',
+        lives: 3,
+        character: 'normal',
+        characterXP: 0,
+        bestScore: parseInt(localStorage.getItem(STORAGE_KEY) || '0', 10),
+        advanceTimer: null
     };
 
+    // =====================================================================
+    // FIX #10: audio context with resume handling
+    // =====================================================================
     let audioCtx = null;
     function playTone(freq, duration, type) {
         try {
             if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            // FIX #10: resume if suspended (Safari/iOS)
+            if (audioCtx.state === 'suspended') audioCtx.resume();
             const osc = audioCtx.createOscillator();
             const gain = audioCtx.createGain();
             osc.type = type || 'sine';
@@ -205,7 +239,7 @@
             osc.connect(gain).connect(audioCtx.destination);
             osc.start();
             osc.stop(audioCtx.currentTime + duration);
-        } catch (e) { }
+        } catch (e) { /* audio is non-critical */ }
     }
     function playCorrect() { playTone(880, 0.15); setTimeout(() => playTone(1320, 0.2), 120); }
     function playWrong() { playTone(200, 0.3, 'sawtooth'); }
@@ -214,66 +248,173 @@
         document.getElementById('game-modes').scrollIntoView({ behavior: 'smooth' });
     }
 
+    // =====================================================================
+    // FIX #1: wait for questionBank (in case it loads slowly), then start
+    // =====================================================================
+    function waitForBankAndStart(mode, attempt = 0) {
+        if (typeof questionBank !== 'undefined' && questionBank !== null) {
+            startGame(mode);
+            return;
+        }
+        if (attempt >= 10) { // ~5 seconds
+            startGame(mode); // nextQuestion() will show the error
+            return;
+        }
+        setTimeout(() => waitForBankAndStart(mode, attempt + 1), 500);
+    }
+
+    // FIX #1: user-facing error state
+    function showBankError(message) {
+        document.getElementById('question').textContent = '⚠️ ' + message;
+        document.getElementById('options').innerHTML = '';
+        document.getElementById('feedback').textContent = '';
+        const hintBtn = document.getElementById('hint-btn');
+        hintBtn.disabled = true;
+        hintBtn.style.opacity = '0.5';
+        hintBtn.style.cursor = 'not-allowed';
+    }
+
     function startGame(mode) {
+        // FIX #1: re-enable hint button in case a previous load failed
+        const hintBtn = document.getElementById('hint-btn');
+        hintBtn.disabled = false;
+        hintBtn.style.opacity = '';
+        hintBtn.style.cursor = '';
+
+        // FIX #9: clean up hint + next button from any previous session
+        document.getElementById('hint-message').style.display = 'none';
+        document.getElementById('next-btn').style.display = 'none';
+        // cancel any pending auto-advance from a previous game
+        if (gameState.advanceTimer) {
+            clearTimeout(gameState.advanceTimer);
+            gameState.advanceTimer = null;
+        }
+
         gameState.gameMode = mode;
         gameState.score = 0;
         gameState.streak = 0;
         gameState.level = 1;
         gameState.questionsDone = 0;
-        document.getElementById('modeStatus').textContent = mode.charAt(0).toUpperCase() + mode.slice(1) + " Mode";
-        
+        // FIX #3/#12: reset lives + XP per game
+        gameState.lives = 3;
+        gameState.characterXP = 0;
+
+        // FIX #3: show lives for sudden-death mode
+        const modeLabel = mode.charAt(0).toUpperCase() + mode.slice(1) + ' Mode';
+        document.getElementById('modeStatus').textContent =
+            mode === 'suddendeath' ? `${modeLabel} • ❤️ ${gameState.lives}` : modeLabel;
+
         document.getElementById('menu-screen').style.display = 'none';
         document.getElementById('game-screen').style.display = 'block';
         window.scrollTo(0, 0);
-        
+
         updateDisplay();
         nextQuestion();
     }
 
     function exitGame() {
+        // FIX #9: clean up UI state on exit
+        document.getElementById('hint-message').style.display = 'none';
+        document.getElementById('next-btn').style.display = 'none';
+        if (gameState.advanceTimer) {
+            clearTimeout(gameState.advanceTimer);
+            gameState.advanceTimer = null;
+        }
         document.getElementById('game-screen').style.display = 'none';
         document.getElementById('menu-screen').style.display = 'block';
     }
 
     function nextQuestion() {
         gameState.canAnswer = true;
-        
-        // This logic picks the right list based on the grade you clicked!
-        let activeBank = questionBank.grade4; 
-        if (gameState.currentGrade === 5 && questionBank.grade5.length > 0) activeBank = questionBank.grade5;
-        if (gameState.currentGrade === 6 && questionBank.grade6.length > 0) activeBank = questionBank.grade6;
-        if (gameState.currentGrade === 7 && questionBank.grade7.length > 0) activeBank = questionBank.grade7;
+
+        // ---- FIX #1: Guard against missing or empty question bank ----
+        if (typeof questionBank === 'undefined' || questionBank === null) {
+            showBankError('Questions file failed to load. Check your connection and refresh.');
+            console.error('[SkibidiMath] questionBank is undefined. Did /questions.js load?');
+            return;
+        }
+
+        const banks = {
+            4: questionBank.grade4,
+            5: questionBank.grade5,
+            6: questionBank.grade6,
+            7: questionBank.grade7
+        };
+
+        let activeBank = banks[gameState.currentGrade];
+
+        if (!Array.isArray(activeBank) || activeBank.length === 0) {
+            console.warn(`[SkibidiMath] No questions for grade ${gameState.currentGrade}. Falling back to grade 4.`);
+            activeBank = questionBank.grade4;
+        }
+
+        if (!Array.isArray(activeBank) || activeBank.length === 0) {
+            showBankError('No questions available for this grade yet.');
+            console.error('[SkibidiMath] questionBank.grade4 is empty or not an array.');
+            return;
+        }
+        // ---- end FIX #1 ----
 
         const randomIndex = Math.floor(Math.random() * activeBank.length);
         const q = activeBank[randomIndex];
-        
+
         gameState.currentQuestion = q;
         document.getElementById('question').textContent = q.question;
         document.getElementById('feedback').textContent = '';
-        
+        document.getElementById('hint-message').style.display = 'none';
+        document.getElementById('next-btn').style.display = 'none';
+
         const optionsContainer = document.getElementById('options');
         optionsContainer.innerHTML = '';
-        
+
+        // FIX #6: store option index so comparison is robust
         const shuffledOptions = [...q.options].sort(() => Math.random() - 0.5);
-        shuffledOptions.forEach(opt => {
+        shuffledOptions.forEach((opt, idx) => {
             const btn = document.createElement('button');
             btn.className = 'option-btn';
             btn.textContent = opt;
+            btn.dataset.value = String(opt).trim(); // FIX #6: normalized
             btn.onclick = () => checkAnswer(opt);
             optionsContainer.appendChild(btn);
         });
+
+        // FIX #4: wire hint button to the current question's hint
+        hintBtn.onclick = showHint;
+    }
+
+    // FIX #4: hint is now per-question
+    function showHint() {
+        const hintEl = document.getElementById('hint-message');
+        const text = gameState.currentQuestion && gameState.currentQuestion.hint;
+        hintEl.textContent = '💡 ' + (text || 'Think carefully about what the question is asking!');
+        hintEl.style.display = 'block';
+        setTimeout(() => { hintEl.style.display = 'none'; }, 4000);
+    }
+
+    // FIX #8: manual next
+    function manualNext() {
+        if (gameState.advanceTimer) {
+            clearTimeout(gameState.advanceTimer);
+            gameState.advanceTimer = null;
+        }
+        nextQuestion();
     }
 
     function checkAnswer(selected) {
         if (!gameState.canAnswer) return;
         gameState.canAnswer = false;
-        
-        const isCorrect = selected === gameState.currentQuestion.answer;
-        
+
+        // FIX #6: normalized string comparison
+        const isCorrect =
+            String(selected).trim() === String(gameState.currentQuestion.answer).trim();
+
         document.querySelectorAll('.option-btn').forEach(btn => {
             btn.style.pointerEvents = 'none';
-            if (btn.textContent === gameState.currentQuestion.answer) btn.classList.add('correct');
-            else if (btn.textContent === selected) btn.classList.add('wrong');
+            if (btn.dataset.value === String(gameState.currentQuestion.answer).trim()) {
+                btn.classList.add('correct');
+            } else if (btn.dataset.value === String(selected).trim()) {
+                btn.classList.add('wrong');
+            }
         });
 
         if (isCorrect) {
@@ -284,17 +425,52 @@
             document.getElementById('feedback').textContent = '✅ Correct!';
             document.getElementById('feedback').style.color = '#4a7c2a';
             playCorrect();
-            confetti({ particleCount: 50, spread: 60, origin: { y: 0.7 } });
+
+            // FIX #11: only confetti occasionally to avoid stacking
+            if (gameState.streak % 2 === 0) {
+                confetti({ particleCount: 40, spread: 60, origin: { y: 0.7 } });
+            }
+
             if (gameState.streak % 5 === 0) gameState.level++;
+
+            // FIX #19: persist best score
+            if (gameState.score > gameState.bestScore) {
+                gameState.bestScore = gameState.score;
+                localStorage.setItem(STORAGE_KEY, String(gameState.bestScore));
+            }
         } else {
             gameState.streak = 0;
             document.getElementById('feedback').textContent = '❌ Try again!';
             document.getElementById('feedback').style.color = '#ff6b6b';
             playWrong();
+
+            // FIX #3: sudden-death mode
+            if (gameState.gameMode === 'suddendeath') {
+                gameState.lives--;
+                document.getElementById('modeStatus').textContent =
+                    `Sudden Death Mode • ❤️ ${Math.max(0, gameState.lives)}`;
+                if (gameState.lives <= 0) {
+                    gameState.canAnswer = false;
+                    updateDisplay();
+                    document.getElementById('feedback').textContent = '💀 Game Over!';
+                    document.getElementById('next-btn').style.display = 'none';
+                    setTimeout(() => { exitGame(); }, 2000);
+                    return;
+                }
+            }
         }
-        
+
         updateDisplay();
-        setTimeout(nextQuestion, 1500);
+
+        // FIX #8: show next button immediately, auto-advance as fallback
+        document.getElementById('next-btn').style.display = 'inline-block';
+        gameState.advanceTimer = setTimeout(() => {
+            gameState.advanceTimer = null;
+            if (gameState.canAnswer === false) {
+                // still on the same question, auto advance
+                nextQuestion();
+            }
+        }, 2500);
     }
 
     function updateDisplay() {
@@ -302,7 +478,8 @@
         document.getElementById('level').textContent = gameState.level;
         document.getElementById('streak').textContent = gameState.streak;
         document.getElementById('questionsDone').textContent = gameState.questionsDone;
-        
+        document.getElementById('bestScore').textContent = gameState.bestScore;
+
         const pct = Math.min(100, (gameState.characterXP / 1000) * 100);
         document.getElementById('xpProgress').style.width = pct + '%';
     }
@@ -315,12 +492,10 @@
         });
     }
 
-    document.getElementById('hint-btn').addEventListener('click', () => {
-        const hint = document.getElementById('hint-message');
-        hint.textContent = '💡 Think about the place value (hundreds, tens, units)!';
-        hint.style.display = 'block';
-        setTimeout(() => { hint.style.display = 'none'; }, 4000);
-    });
+    // =====================================================================
+    // Initialize best score display on load
+    // =====================================================================
+    document.getElementById('bestScore').textContent = gameState.bestScore;
     </script>
 </body>
 </html>
