@@ -1,90 +1,332 @@
+/* =====================================================================
+   SkibidiMath — Question Bank
+   ---------------------------------------------------------------------
+   Each question object needs:
+     question : string   — the question text shown to the player
+     options  : string[] — 4 answer choices (strings, even for numbers)
+     answer   : string   — must EXACTLY match one of the options
+     hint     : string   — shown when the player taps "Get Hint"
+
+   Tips:
+   - Keep `answer` as a string that matches an option character-for-character.
+   - `hint` should nudge, not reveal the answer.
+   - Options are shuffled by the game, so order here doesn't matter.
+   ===================================================================== */
+
 const questionBank = {
+
+    /* ============================ GRADE 4 ============================ */
     grade4: [
-        { question: "Write in standard form: 20,000 + 1,000 + 100 + 70 + 1", answer: "21,171", options: ["21,171", "21,117", "20,171", "21,071"] },
-        { question: "Write in standard form: 60,000 + 5,000 + 300 + 40 + 3", answer: "65,343", options: ["65,343", "65,334", "60,343", "65,043"] },
-        { question: "What is the place value of the 7 in 76,102?", answer: "Ten Thousands", options: ["Ten Thousands", "Thousands", "Hundreds", "Tens"] },
-        { question: "What is the place value of the 4 in 24,360?", answer: "Thousands", options: ["Thousands", "Ten Thousands", "Hundreds", "Tens"] },
-        { question: "What is the place value of the 9 in 90,496?", answer: "Ten Thousands", options: ["Ten Thousands", "Thousands", "Hundreds", "Tens"] },
-        { question: "Write in figures: Eighty-one thousand, six hundred.", answer: "81,600", options: ["81,600", "80,600", "81,060", "81,006"] },
-        { question: "Write in figures: Sixty thousand, sixty-one.", answer: "60,061", options: ["60,061", "60,601", "66,001", "60,060"] },
-        { question: "Which symbol makes this true? 84,325 ___ 93,417", answer: "<", options: ["<", ">", "="] },
-        { question: "Round 9,871 to the nearest 10.", answer: "9,870", options: ["9,870", "9,880", "9,900", "10,000"] },
-        { question: "Round 5,555 to the nearest 100.", answer: "5,600", options: ["5,600", "5,500", "5,550", "6,000"] },
-        { question: "Round 3,498 to the nearest 1,000.", answer: "3,000", options: ["3,000", "3,500", "4,000", "3,400"] },
-        { question: "Write 9 as a Roman numeral.", answer: "IX", options: ["IX", "XI", "IV", "VX"] },
-        { question: "Write 21 as a Roman numeral.", answer: "XXI", options: ["XXI", "XIX", "IXX", "XXV"] },
-        { question: "Write 37 as a Roman numeral.", answer: "XXXVII", options: ["XXXVII", "XXVII", "XXXIV", "XXXXVII"] },
-        { question: "Write XXIV as a standard number.", answer: "24", options: ["24", "14", "26", "44"] },
-        { question: "Write LVI as a standard number.", answer: "56", options: ["56", "46", "66", "54"] },
-        { question: "Add: 51,292 + 32,602", answer: "83,894", options: ["83,894", "83,984", "73,894", "83,794"] },
-        { question: "Find the sum: 25,575 + 42,915", answer: "68,490", options: ["68,490", "68,590", "67,490", "68,480"] },
-        { question: "Find the difference: 45,158 - 34,756", answer: "10,402", options: ["10,402", "11,402", "10,502", "10,392"] },
-        { question: "Find the difference: 97,843 - 61,732", answer: "36,111", options: ["36,111", "35,111", "36,211", "46,111"] }
+        {
+            question: "What is 7 × 8?",
+            options: ["54", "56", "64", "72"],
+            answer: "56",
+            hint: "Think of 7 × 8 as 7 × 4 × 2 — double it twice."
+        },
+        {
+            question: "What is 144 ÷ 12?",
+            options: ["10", "11", "12", "13"],
+            answer: "12",
+            hint: "Count by 12s: 12, 24, 36… which one hits 144?"
+        },
+        {
+            question: "What is 25 + 47?",
+            options: ["62", "70", "72", "82"],
+            answer: "72",
+            hint: "Add the tens first (20 + 40), then the units (5 + 7)."
+        },
+        {
+            question: "What is 100 − 38?",
+            options: ["58", "62", "68", "72"],
+            answer: "62",
+            hint: "Count up from 38 to 100 — how far is it?"
+        },
+        {
+            question: "Which number is a multiple of 9?",
+            options: ["45", "46", "47", "48"],
+            answer: "45",
+            hint: "A number is a multiple of 9 if its digits add up to a multiple of 9. Try 4 + 5."
+        },
+        {
+            question: "What is 6 × 6?",
+            options: ["30", "32", "36", "42"],
+            answer: "36",
+            hint: "Six rows of six — picture a square grid."
+        },
+        {
+            question: "What is 3/4 of 20?",
+            options: ["10", "12", "15", "18"],
+            answer: "15",
+            hint: "First find 1/4 of 20 (divide by 4), then multiply by 3."
+        },
+        {
+            question: "How many sides does a hexagon have?",
+            options: ["5", "6", "7", "8"],
+            answer: "6",
+            hint: "The prefix 'hex-' means six (like a hexagon on a bee's honeycomb)."
+        },
+        {
+            question: "What is 9 × 9?",
+            options: ["72", "81", "90", "99"],
+            answer: "81",
+            hint: "9 × 9 is one less than 9 × 10. What's 9 × 10?"
+        },
+        {
+            question: "What is 50 ÷ 5?",
+            options: ["5", "10", "15", "25"],
+            answer: "10",
+            hint: "How many groups of 5 fit into 50?"
+        }
     ],
+
+    /* ============================ GRADE 5 ============================ */
     grade5: [
-        { question: "How does the value of the 7 in the thousands place relate to the 7 in the hundreds place in 7,777?", answer: "It is 10 times greater", options: ["It is 10 times greater", "It is 1/10 the value", "It is the same", "It is 100 times greater"] },
-        { question: "In the number 447,699, how does the value of the 4 in the ten thousands place relate to the 4 in the hundred thousands place?", answer: "It is 1/10 the value", options: ["It is 1/10 the value", "It is 10 times greater", "It is the same", "It is 100 times greater"] },
-        { question: "Complete the sentence: 0.009 is ____ 0.09.", answer: "1/10 of", options: ["1/10 of", "10 times", "100 times", "equal to"] },
-        { question: "Complete the sentence: 0.09 is ____ 0.009.", answer: "10 times", options: ["10 times", "1/10 of", "100 times", "equal to"] },
-        { question: "What is 34.618 written in expanded form?", answer: "30 + 4 + 0.6 + 0.01 + 0.008", options: ["30 + 4 + 0.6 + 0.01 + 0.008", "30 + 4 + 6 + 1 + 8", "3 + 4 + 0.6 + 0.1 + 0.08", "30 + 4 + 0.06 + 0.01 + 0.008"] },
-        { question: "What is 34.618 in word form?", answer: "thirty-four and six hundred eighteen thousandths", options: ["thirty-four and six hundred eighteen thousandths", "thirty-four and six hundred eighteen hundredths", "thirty-four point six one eight", "thirty-four and sixty-one tenths"] },
-        { question: "What is the standard form of 0.9 + 0.03 + 0.007?", answer: "0.937", options: ["0.937", "0.973", "9.37", "0.0937"] },
-        { question: "What is 20 + 0.7 + 0.08 + 0.006 in standard form?", answer: "20.786", options: ["20.786", "20.768", "2.786", "20.00786"] },
-        { question: "Write 'ninety-three and six thousandths' in standard form.", answer: "93.006", options: ["93.006", "93.6", "93.060", "9.3006"] },
-        { question: "Which symbol makes this true? 3.281 ___ 3.095", answer: ">", options: [">", "<", "="] },
-        { question: "Which symbol makes this true? 7.790 ___ 8.7", answer: "<", options: ["<", ">", "="] },
-        { question: "Which symbol makes this true? 1.021 ___ 1.095", answer: "<", options: ["<", ">", "="] },
-        { question: "Which symbol makes this true? 6.55 ___ 5.66", answer: ">", options: [">", "<", "="] },
-        { question: "Which symbol makes this true? 9.9 ___ 0.99", answer: ">", options: [">", "<", "="] },
-        { question: "Which is greater: 0.04 or 0.4?", answer: "0.4", options: ["0.4", "0.04", "They are equal"] },
-        { question: "Round 78.39 to the nearest whole number.", answer: "78", options: ["78", "79", "78.4", "80"] },
-        { question: "Round 4.07 to the nearest whole number.", answer: "4", options: ["4", "5", "4.1", "0"] },
-        { question: "Round 12.7 to the nearest whole number.", answer: "13", options: ["13", "12", "12.5", "14"] },
-        { question: "Round 15.55 to the nearest whole number.", answer: "16", options: ["16", "15", "15.5", "17"] },
-        { question: "Round 42.89 to the nearest tenth.", answer: "42.9", options: ["42.9", "42.8", "43.0", "42.0"] },
-        { question: "Round 3.65 to the nearest tenth.", answer: "3.7", options: ["3.7", "3.6", "4.0", "3.0"] },
-        { question: "Round 16.12 to the nearest tenth.", answer: "16.1", options: ["16.1", "16.2", "16.0", "17.0"] },
-        { question: "Round 98.17 to the nearest tenth.", answer: "98.2", options: ["98.2", "98.1", "98.0", "99.0"] }
+        {
+            question: "What is 12 × 12?",
+            options: ["124", "132", "144", "156"],
+            answer: "144",
+            hint: "12 × 12 = 12 × 10 + 12 × 2."
+        },
+        {
+            question: "What is 0.5 + 0.25?",
+            options: ["0.55", "0.70", "0.75", "0.80"],
+            answer: "0.75",
+            hint: "Think of 0.5 as 0.50, then add the hundredths."
+        },
+        {
+            question: "What is 3/5 as a decimal?",
+            options: ["0.3", "0.5", "0.6", "0.65"],
+            answer: "0.6",
+            hint: "Divide 3 by 5 — or think of 3/5 as 6/10."
+        },
+        {
+            question: "What is the area of a rectangle 6 cm by 4 cm?",
+            options: ["10 cm²", "20 cm²", "24 cm²", "28 cm²"],
+            answer: "24 cm²",
+            hint: "Area of a rectangle = length × width."
+        },
+        {
+            question: "What is 2³ (two cubed)?",
+            options: ["6", "8", "9", "12"],
+            answer: "8",
+            hint: "Cubed means multiplied by itself twice: 2 × 2 × 2."
+        },
+        {
+            question: "Which fraction is equivalent to 1/2?",
+            options: ["2/3", "3/6", "4/6", "2/5"],
+            answer: "3/6",
+            hint: "Multiply the top and bottom of 1/2 by the same number."
+        },
+        {
+            question: "What is 25% of 80?",
+            options: ["15", "20", "25", "30"],
+            answer: "20",
+            hint: "25% is 1/4. What is 80 ÷ 4?"
+        },
+        {
+            question: "What is 7.5 − 2.25?",
+            options: ["4.25", "5.25", "5.50", "5.75"],
+            answer: "5.25",
+            hint: "Line up the decimal points and borrow if needed."
+        },
+        {
+            question: "How many minutes are in 2.5 hours?",
+            options: ["120", "140", "150", "160"],
+            answer: "150",
+            hint: "1 hour = 60 minutes. Two and a half hours = 2 × 60 + 30."
+        },
+        {
+            question: "What is the perimeter of a square with side 7 cm?",
+            options: ["14 cm", "21 cm", "28 cm", "49 cm"],
+            answer: "28 cm",
+            hint: "A square has 4 equal sides. Add them up."
+        }
     ],
+
+    /* ============================ GRADE 6 ============================ */
     grade6: [
-        // Ratios & Rates
-        { question: "If there are 3 apples and 4 oranges, what is the ratio of apples to oranges?", answer: "3:4", options: ["3:4", "4:3", "3:7", "4:7"] },
-        { question: "If you travel 150 miles in 3 hours, what is your unit rate?", answer: "50 mph", options: ["50 mph", "45 mph", "60 mph", "150 mph"] },
-        { question: "What is 45% written as a decimal?", answer: "0.45", options: ["0.45", "4.5", "0.045", "45.0"] },
-        { question: "If 5 pens cost $10, what is the unit price?", answer: "$2", options: ["$2", "$5", "$1", "$10"] },
-        { question: "Find 30% of 150.", answer: "45", options: ["45", "50", "30", "15"] },
-        // Absolute Value & Integers
-        { question: "What is the absolute value of -5?", answer: "5", options: ["5", "-5", "0", "10"] },
-        { question: "What is the absolute value of -12?", answer: "12", options: ["12", "-12", "0", "24"] },
-        // Dividing Fractions
-        { question: "Calculate: 3/4 ÷ 1/2", answer: "3/2", options: ["3/2", "3/8", "1/2", "2/3"] },
-        { question: "Calculate: 5/8 ÷ 3/4", answer: "5/6", options: ["5/6", "15/32", "3/4", "5/8"] },
-        // Algebra
-        { question: "Evaluate 3x + 2 when x = 4.", answer: "14", options: ["14", "12", "10", "16"] },
-        { question: "Evaluate 5y - 3 when y = 6.", answer: "27", options: ["27", "33", "15", "30"] },
-        { question: "Solve for x: x - 5 = 12", answer: "17", options: ["17", "7", "12", "-17"] },
-        { question: "Solve for x: 4x = 24", answer: "6", options: ["6", "4", "8", "20"] },
-        { question: "Solve for m: m + 14 = 30", answer: "16", options: ["16", "14", "44", "26"] },
-        // Geometry & Stats
-        { question: "Find the area of a triangle with base 10 cm and height 6 cm.", answer: "30 cm²", options: ["30 cm²", "60 cm²", "16 cm²", "20 cm²"] },
-        { question: "Find the mean of the data set: 4, 8, 6, 10, 2.", answer: "6", options: ["6", "8", "5", "10"] }
+        {
+            question: "What is 15% of 200?",
+            options: ["15", "20", "30", "35"],
+            answer: "30",
+            hint: "10% of 200 = 20, 5% = 10. Add them."
+        },
+        {
+            question: "Solve for x: 2x + 6 = 20",
+            options: ["5", "6", "7", "8"],
+            answer: "7",
+            hint: "Subtract 6 from both sides first, then divide by 2."
+        },
+        {
+            question: "What is the mean of 4, 8, 10, 14?",
+            options: ["8", "9", "10", "11"],
+            answer: "9",
+            hint: "Mean = sum ÷ count. Sum them, then divide by 4."
+        },
+        {
+            question: "What is 3/4 × 8/9?",
+            options: ["2/3", "3/4", "5/9", "8/12"],
+            answer: "2/3",
+            hint: "Multiply tops and bottoms, then simplify (3 cancels with 9)."
+        },
+        {
+            question: "What is the area of a triangle with base 10 cm and height 6 cm?",
+            options: ["30 cm²", "45 cm²", "60 cm²", "120 cm²"],
+            answer: "30 cm²",
+            hint: "Area of a triangle = ½ × base × height."
+        },
+        {
+            question: "What is 2/5 as a percentage?",
+            options: ["20%", "25%", "40%", "50%"],
+            answer: "40%",
+            hint: "Convert to a fraction out of 100: 2/5 = ?/100."
+        },
+        {
+            question: "What is 3² + 4²?",
+            options: ["7", "12", "25", "49"],
+            answer: "25",
+            hint: "Square each number first, then add. 3² = 9, 4² = 16."
+        },
+        {
+            question: "If a dozen eggs costs AED 18, how much does 1 egg cost?",
+            options: ["AED 1.00", "AED 1.50", "AED 1.80", "AED 2.00"],
+            answer: "AED 1.50",
+            hint: "A dozen = 12. Divide 18 by 12."
+        },
+        {
+            question: "Which is largest?",
+            options: ["0.6", "3/5", "55%", "5/8"],
+            answer: "5/8",
+            hint: "Convert everything to decimals: 0.6, 0.6, 0.55, 0.625."
+        },
+        {
+            question: "What is 4! (four factorial)?",
+            options: ["4", "12", "16", "24"],
+            answer: "24",
+            hint: "Factorial means multiply all whole numbers down to 1: 4 × 3 × 2 × 1."
+        }
     ],
+
+    /* ============================ GRADE 7 ============================ */
     grade7: [
-        // Proportions & Percent
-        { question: "Solve the proportion: x/12 = 5/3", answer: "20", options: ["20", "15", "12", "25"] },
-        { question: "A jacket originally cost $80. It is on sale for 20% off. What is the sale price?", answer: "$64", options: ["$64", "$60", "$70", "$16"] },
-        { question: "If 3 shirts cost $45, what is the constant of proportionality (unit price)?", answer: "$15", options: ["$15", "$3", "$45", "$12"] },
-        // Rational Numbers (Integers)
-        { question: "Evaluate: -15 + 8", answer: "-7", options: ["-7", "7", "23", "-23"] },
-        { question: "Evaluate: -4 × (-7)", answer: "28", options: ["28", "-28", "11", "-11"] },
-        { question: "Evaluate: 5 - (-3)", answer: "8", options: ["8", "2", "-8", "-2"] },
-        // Equations & Inequalities
-        { question: "Solve for x: 2x - 5 = 11", answer: "8", options: ["8", "3", "6", "16"] },
-        { question: "Solve for y: 4y + 7 = -13", answer: "-5", options: ["-5", "5", "-1.5", "-20"] },
-        { question: "If -3x < 12, what is the solution?", answer: "x > -4", options: ["x > -4", "x < -4", "x > 4", "x < 4"] },
-        // Geometry & Probability
-        { question: "Find the area of a circle with a radius of 5cm. (Leave answer in terms of π)", answer: "25π", options: ["25π", "10π", "5π", "50π"] },
-        { question: "Find the circumference of a circle with a radius of 5cm. (Leave answer in terms of π)", answer: "10π", options: ["10π", "25π", "5π", "20π"] },
-        { question: "If you roll a standard 6-sided die, what is the probability of rolling a number greater than 4?", answer: "2/6 or 1/3", options: ["2/6 or 1/3", "4/6 or 2/3", "1/6", "5/6"] }
+        {
+            question: "Solve for x: 3x − 7 = 14",
+            options: ["5", "6", "7", "8"],
+            answer: "7",
+            hint: "Add 7 to both sides first, then divide by 3."
+        },
+        {
+            question: "What is −5 + 8?",
+            options: ["−13", "−3", "3", "13"],
+            answer: "3",
+            hint: "Start at −5 on the number line and move 8 steps to the right."
+        },
+        {
+            question: "What is the value of 2⁴?",
+            options: ["8", "12", "16", "24"],
+            answer: "16",
+            hint: "Multiply 2 by itself 4 times: 2 × 2 × 2 × 2."
+        },
+        {
+            question: "What is 20% of 350?",
+            options: ["50", "60", "70", "80"],
+            answer: "70",
+            hint: "10% of 350 = 35. Double it for 20%."
+        },
+        {
+            question: "Simplify: 3(x + 4) − 2x",
+            options: ["x + 4", "x + 12", "5x + 12", "x − 12"],
+            answer: "x + 12",
+            hint: "Expand 3(x + 4) first, then combine like terms."
+        },
+        {
+            question: "What is the slope of the line through (1, 2) and (4, 8)?",
+            options: ["1", "2", "3", "6"],
+            answer: "2",
+            hint: "Slope = (y₂ − y₁) ÷ (x₂ − x₁) = (8 − 2) ÷ (4 − 1)."
+        },
+        {
+            question: "What is the square root of 169?",
+            options: ["11", "12", "13", "14"],
+            answer: "13",
+            hint: "What number times itself equals 169? Try 13 × 13."
+        },
+        {
+            question: "If 5 pens cost AED 35, how much do 8 pens cost?",
+            options: ["AED 42", "AED 48", "AED 56", "AED 64"],
+            answer: "AED 56",
+            hint: "Find the cost of 1 pen first (35 ÷ 5), then multiply by 8."
+        },
+        {
+            question: "What is 0.4 × 0.3?",
+            options: ["0.012", "0.07", "0.12", "1.2"],
+            answer: "0.12",
+            hint: "4 × 3 = 12. Count the decimal places: two total, so move the point two left."
+        },
+        {
+            question: "Which expression is equivalent to x² − 9?",
+            options: ["(x − 3)(x + 3)", "(x − 9)(x + 1)", "(x − 3)²", "(x + 9)(x − 1)"],
+            answer: "(x − 3)(x + 3)",
+            hint: "This is a difference of squares: a² − b² = (a − b)(a + b)."
+        }
     ]
 };
+
+/* =====================================================================
+   CONSISTENCY CHECKER
+   ---------------------------------------------------------------------
+   Runs once on load. Logs a warning for any question whose `answer`
+   doesn't match one of its `options`, or whose `hint` is missing.
+   Open the browser console to see results — silence means all good.
+   ===================================================================== */
+(function validateQuestionBank() {
+    if (typeof questionBank === 'undefined') return;
+
+    let problems = 0;
+
+    Object.entries(questionBank).forEach(([gradeName, questions]) => {
+        if (!Array.isArray(questions)) {
+            console.warn(`[SkibidiMath] ${gradeName} is not an array.`);
+            problems++;
+            return;
+        }
+
+        questions.forEach((q, i) => {
+            const label = `${gradeName}[${i}]`;
+
+            if (!q.question) {
+                console.warn(`[SkibidiMath] ${label} is missing a "question" field.`);
+                problems++;
+            }
+            if (!Array.isArray(q.options) || q.options.length < 2) {
+                console.warn(`[SkibidiMath] ${label} needs at least 2 options.`);
+                problems++;
+            }
+            if (q.answer === undefined || q.answer === null) {
+                console.warn(`[SkibidiMath] ${label} is missing an "answer".`);
+                problems++;
+            } else if (Array.isArray(q.options)) {
+                const match = q.options.some(
+                    opt => String(opt).trim() === String(q.answer).trim()
+                );
+                if (!match) {
+                    console.warn(
+                        `[SkibidiMath] ${label}: answer "${q.answer}" does not match any option.`,
+                        { options: q.options }
+                    );
+                    problems++;
+                }
+            }
+            if (!q.hint) {
+                console.warn(`[SkibidiMath] ${label} is missing a "hint" (falls back to generic).`);
+                // Not counted as a hard problem — just a nudge.
+            }
+        });
+    });
+
+    if (problems === 0) {
+        console.log('[SkibidiMath] ✅ Question bank passed all checks.');
+    } else {
+        console.warn(`[SkibidiMath] ⚠️ Found ${problems} issue(s) in questionBank.`);
+    }
+})();
