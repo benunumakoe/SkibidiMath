@@ -198,3 +198,57 @@ body {
   .hero-text { max-width: 100%; }
   .hero-full-img { opacity: 0.3; right: -20px; }
 }
+/* =====================================================================
+   DISABLED MODE CARDS
+   Matches your chunky 3D button style — removes the shadow + press
+   animation, adds a "Soon" pill.
+   ===================================================================== */
+
+.mode-card:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    filter: grayscale(0.6);
+    position: relative;
+    /* Override your .mode-card 3D shadow */
+    box-shadow: 0 6px 0 rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Prevent the press-down animation on disabled cards */
+.mode-card:disabled:active {
+    transform: none !important;
+    box-shadow: 0 6px 0 rgba(0, 0, 0, 0.15) !important;
+}
+
+/* "Soon" badge — uses your navy theme color */
+.mode-card:disabled::after {
+    content: "Soon";
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: var(--bg-color);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.65rem;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: var(--radius-pill);
+    pointer-events: none;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    z-index: 2;
+}
+
+/* Dim the inner pieces */
+.mode-card:disabled .mode-img {
+    opacity: 0.7;
+    filter: grayscale(1) drop-shadow(0 4px 4px rgba(0, 0, 0, 0.1));
+}
+
+.mode-card:disabled .mode-footer {
+    background: rgba(0, 0, 0, 0.35);
+}
+
+.mode-card:disabled .arrow-circle {
+    opacity: 0.5;
+}
