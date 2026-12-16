@@ -25,6 +25,7 @@
         #timer-bar-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #42e695 0%, #1e9e65 100%); transition: width 0.1s linear, background 0.3s; border-radius: 10px; }
         #timer-bar-fill.warn { background: linear-gradient(90deg, #ffcc00 0%, #e6a800 100%); }
         #timer-bar-fill.danger { background: linear-gradient(90deg, #ff6a5b 0%, #cc0000 100%); }
+
         #results-screen { display: none; text-align: center; }
         .results-card { background: rgba(255, 255, 255, 0.97); border-radius: var(--radius-lg); padding: 32px 24px; box-shadow: var(--shadow-md); border: 3px solid #eef2f7; margin-bottom: 16px; position: relative; overflow: hidden; }
         .results-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 6px; background: linear-gradient(90deg, var(--yellow-primary), var(--blue-primary)); }
@@ -46,7 +47,14 @@
         .results-btn-secondary { background: white; color: var(--text-muted); border: 2px solid #eef2f7; box-shadow: 0 4px 0 #e1e8f0; }
         .results-btn-secondary:active { transform: translateY(4px); box-shadow: 0 0 0 #e1e8f0; }
         #lives-display { font-size: 1rem; margin-left: 8px; letter-spacing: 2px; }
+
         .selector-btn { cursor: default; opacity: 0.85; }
+
+        @media (min-width: 401px) {
+            .modes-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
     </style>
 </head>
 <body>
@@ -56,7 +64,6 @@
         <a href="/parents.html">👨‍👩‍👧 Parents</a>
         <a href="/glossary.html">📖 Glossary</a>
         <a href="/about.html">📖 About</a>
-        <a href="/blog.html">📝 Blog</a>
         <a href="/privacy.html">🔒 Privacy</a>
         <a href="/contact.html">📧 Contact</a>
     </nav>
@@ -67,7 +74,6 @@
             <p>Play • Learn • Excel</p>
         </div>
         <div class="header-controls">
-            <span class="control-pill" title="Region: UAE">🇦🇪 UAE</span>
             <span class="control-pill" title="Language: English">🌐 EN</span>
         </div>
     </header>
@@ -132,7 +138,7 @@
                 <span class="icon-box">💬</span> English / العربية
             </span>
             <span class="selector-btn">
-                <span class="flag-icon">🇦🇪</span> Curriculum
+                <span class="flag-icon">📚</span> Math • Grades 4–7
             </span>
         </section>
 
@@ -154,14 +160,6 @@
             <button class="mode-card card-adventure" onclick="waitForBankAndStart('adventure')">
                 <div class="mode-img">⛰️</div>
                 <div class="mode-footer">Adventure <span class="arrow-circle">›</span></div>
-            </button>
-            <button class="mode-card card-challenge" disabled title="Coming soon">
-                <div class="mode-img">🎯</div>
-                <div class="mode-footer">Challenge <span class="arrow-circle">›</span></div>
-            </button>
-            <button class="mode-card card-tournament" disabled title="Coming soon">
-                <div class="mode-img">👑</div>
-                <div class="mode-footer">Tournament <span class="arrow-circle">›</span></div>
             </button>
         </section>
 
@@ -236,17 +234,17 @@
             <span class="nav-icon">🏠</span>
             <span class="nav-label">Home</span>
         </a>
-        <a href="/about.html" class="nav-item">
+        <a href="/parents.html" class="nav-item">
             <span class="nav-icon">📊</span>
-            <span class="nav-label">Stats</span>
+            <span class="nav-label">Parents</span>
         </a>
-        <a href="/blog?ver=2" class="nav-item">
-            <span class="nav-icon">📝</span>
-            <span class="nav-label">Blog</span>
+        <a href="/glossary.html" class="nav-item">
+            <span class="nav-icon">📖</span>
+            <span class="nav-label">Glossary</span>
         </a>
         <a href="/contact.html" class="nav-item">
             <span class="nav-icon">⚙️</span>
-            <span class="nav-label">Settings</span>
+            <span class="nav-label">Contact</span>
         </a>
     </nav>
 
@@ -264,7 +262,6 @@
         advanceTimer: null, countdownTimer: null, timeLeft: 0, lastMode: 'classic'
     };
 
-    // Shuffle-bag to prevent repeating the same question too often
     let questionBag = [];
     let questionBagGrade = null;
 
@@ -419,7 +416,6 @@
             return;
         }
 
-        // ---- Shuffle-bag logic: avoid repeats until all questions are used ----
         if (questionBagGrade !== gameState.currentGrade || questionBag.length === 0) {
             questionBag = [...Array(activeBank.length).keys()];
             questionBagGrade = gameState.currentGrade;
@@ -431,7 +427,6 @@
 
         const idx = questionBag.pop();
         const q = activeBank[idx];
-        // ------------------------------------------------------------------------
 
         gameState.currentQuestion = q;
         document.getElementById('question').textContent = q.question;
